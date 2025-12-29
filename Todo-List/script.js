@@ -1,0 +1,30 @@
+function addTodo() {
+    let input = document.getElementById("todoInput");
+    let task = input.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    let span = document.createElement("span");
+    span.innerText = task;
+    span.onclick = function () {
+        span.classList.toggle("completed");
+    };
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "Delete";
+    deleteBtn.className = "delete-btn";
+    deleteBtn.onclick = function () {
+        li.remove();
+    };
+
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    document.getElementById("todoList").appendChild(li);
+    input.value = "";
+}
